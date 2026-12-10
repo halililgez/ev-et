@@ -1,0 +1,217 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/nunito-sans';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: 'Fraunces Variable', 'Georgia', serif;
+  --font-sans: 'Nunito Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-cream: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-rose: var(--c-rose);
+  --color-rose-strong: var(--c-rose-strong);
+  --color-rose-soft: var(--c-rose-soft);
+  --color-gold: var(--c-gold);
+  --color-gold-soft: var(--c-gold-soft);
+  --color-sage: var(--c-sage);
+  --color-amber: var(--c-amber);
+  --color-lavender: var(--c-lavender);
+  --color-danger: var(--c-danger);
+
+  --radius-card: 1.25rem;
+  --shadow-soft: 0 1px 2px rgb(59 47 47 / 0.04), 0 8px 24px -12px rgb(59 47 47 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(59 47 47 / 0.06), 0 18px 40px -16px rgb(59 47 47 / 0.28);
+}
+
+:root {
+  --c-bg: #fbf7f2;
+  --c-surface: #ffffff;
+  --c-surface-2: #f6efe8;
+  --c-ink: #3b2f2f;
+  --c-muted: #806c69;
+  --c-line: #ece1d8;
+  --c-rose: #e8b4b8;
+  --c-rose-strong: #a85a67;
+  --c-rose-soft: #f8e7e6;
+  --c-gold: #b8955a;
+  --c-gold-soft: #f4ead8;
+  --c-sage: #5f8a68;
+  --c-amber: #b7791f;
+  --c-lavender: #7d6aa8;
+  --c-danger: #c0392b;
+  --c-chart-1: #963f52;
+  --c-chart-2: #c28a22;
+  color-scheme: light;
+}
+
+.dark {
+  --c-bg: #1c1517;
+  --c-surface: #261d20;
+  --c-surface-2: #2f2427;
+  --c-ink: #f3e9e4;
+  --c-muted: #b9a59f;
+  --c-line: #3d2f33;
+  --c-rose: #c98a93;
+  --c-rose-strong: #eaa6b0;
+  --c-rose-soft: #3a272c;
+  --c-gold: #d8b878;
+  --c-gold-soft: #3a3024;
+  --c-sage: #8fbf97;
+  --c-amber: #e3a948;
+  --c-lavender: #b4a2e0;
+  --c-danger: #ff7b6e;
+  --c-chart-1: #d4687c;
+  --c-chart-2: #b98a24;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+    min-height: 100dvh;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif;
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--c-rose-strong);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface rounded-[var(--radius-card)] border border-line shadow-[var(--shadow-soft)];
+  }
+  .btn,
+  .btn-primary,
+  .btn-ghost,
+  .btn-soft,
+  .btn-outline,
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 min-h-11 text-[0.95rem] font-semibold transition-all duration-150 select-none disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98];
+  }
+  .btn-primary {
+    @apply bg-rose-strong text-white shadow-[var(--shadow-soft)] hover:brightness-110;
+  }
+  .dark .btn-primary {
+    @apply text-[#2a1b1f];
+  }
+  .btn-ghost {
+    @apply bg-transparent text-ink hover:bg-surface-2;
+  }
+  .btn-soft {
+    @apply bg-rose-soft text-rose-strong hover:brightness-[0.98];
+  }
+  .btn-outline {
+    @apply border border-line bg-surface text-ink hover:bg-surface-2;
+  }
+  .btn-danger {
+    @apply bg-transparent text-danger hover:bg-danger/10;
+  }
+  .icon-btn {
+    @apply inline-flex items-center justify-center size-11 rounded-full text-muted hover:bg-surface-2 hover:text-ink transition-colors;
+  }
+  .field-label {
+    @apply block text-sm font-semibold text-muted mb-1.5;
+  }
+  .input {
+    @apply w-full min-h-12 rounded-2xl border border-line bg-surface px-4 py-2.5 text-base text-ink placeholder:text-muted/70 outline-none transition-shadow focus:border-rose-strong focus:ring-4 focus:ring-rose/25;
+  }
+  /* Tarayıcının gri onay kutusu yerine temaya uygun kutu */
+  .checkbox {
+    @apply relative size-5 shrink-0 cursor-pointer appearance-none rounded-md border-2 border-line bg-surface transition-colors checked:border-rose-strong checked:bg-rose-strong;
+  }
+  .checkbox:checked::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--c-surface);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 80% no-repeat;
+  }
+  /* Açık/kapalı ayarlar için anahtar */
+  .switch {
+    @apply relative h-7 w-12 shrink-0 cursor-pointer appearance-none rounded-full bg-muted/40 transition-colors checked:bg-rose-strong;
+  }
+  .switch::after {
+    content: '';
+    @apply absolute top-1 left-1 size-5 rounded-full bg-surface shadow-[var(--shadow-soft)] transition-transform;
+  }
+  .switch:checked::after {
+    transform: translateX(1.25rem);
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 min-h-9 text-sm font-semibold text-muted transition-colors whitespace-nowrap;
+  }
+  .chip[aria-pressed='true'],
+  .chip.is-active {
+    @apply border-rose-strong bg-rose-soft text-rose-strong;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold;
+  }
+  .status-todo {
+    @apply bg-surface-2 text-muted;
+  }
+  .status-researching {
+    @apply bg-amber/15 text-amber;
+  }
+  .status-bought {
+    @apply bg-sage/15 text-sage;
+  }
+  .status-gifted {
+    @apply bg-lavender/15 text-lavender;
+  }
+  .gold-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--c-gold), transparent);
+    opacity: 0.6;
+  }
+  .page {
+    @apply mx-auto w-full max-w-5xl px-4 pt-5 pb-28 md:px-8 md:pt-8 md:pb-12;
+  }
+  .page-title {
+    @apply text-[1.85rem] leading-tight font-semibold md:text-4xl;
+  }
+}
+
+/* Katmanlı yardımcı: diğer padding sınıflarını ezmez (eskiden pt-6 gibi değerleri sıfırlıyordu) */
+@utility safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
