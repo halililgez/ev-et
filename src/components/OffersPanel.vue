@@ -86,7 +86,8 @@ async function remove(id: string) {
         class="relative overflow-hidden rounded-2xl border p-3.5"
         :class="o.is_chosen ? 'border-rose-strong bg-rose-soft/50' : 'border-line'"
       >
-        <div class="absolute inset-y-0 left-0 bg-gold-soft/70" :style="{ width: `${(o.price / maxPrice) * 100}%` }" aria-hidden="true" />
+        <!-- Fiyatın en pahalı teklife oranı: kartın altında ince çubuk -->
+        <div class="absolute bottom-0 left-0 h-1 rounded-r-full bg-gold/50" :style="{ width: `${(o.price / maxPrice) * 100}%` }" aria-hidden="true" />
         <div class="relative flex items-center gap-3">
           <div class="min-w-0 flex-1">
             <p class="flex flex-wrap items-center gap-1.5 font-bold">

@@ -140,7 +140,7 @@ async function confirm() {
           <li v-for="i in x.items" :key="i.id" class="flex items-center gap-3 px-5 py-3" :class="i.claimed && 'opacity-60'">
             <span class="min-w-0 flex-1">
               <span class="block font-semibold" :class="i.claimed && 'text-muted'">
-                {{ i.name }}<template v-if="i.quantity > 1"> <span class="font-normal text-muted">× {{ i.quantity }}</span></template>
+                {{ i.name }}<span v-if="i.quantity > 1" class="ml-1.5 font-normal text-muted">× {{ i.quantity }}</span>
               </span>
               <span v-if="i.price != null || (i.url && safeUrl(i.url))" class="mt-0.5 flex flex-wrap items-center gap-x-3 text-sm text-muted">
                 <span v-if="i.price != null">{{ money(i.price, data.workspace.currency) }}</span>
