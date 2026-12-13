@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import { useSession } from '@/stores/session'
 import { useWorkspace } from '@/stores/workspace'
+import { isAuthHash } from '@/lib/authHash'
 
 declare module 'vue-router' {
   interface RouteMeta {
@@ -45,6 +46,9 @@ export const router = createRouter({
 router.beforeEach(async (to) => {
   const session = useSession()
   await session.init()
+  // Supabase oturumu karmadan okudu ve karmayı sildi; ama yönlendirici gideceği adresi
+  // karmasıyla birlikte tuttuğu için anahtarları adres çubuğuna geri yazıyordu.
+  if (isAuthHash(to.hash)) return { path: to.path, query: to.query, hash: '', replace: true }
   if (to.name === 'welcome' && session.signedIn) {
     const next = typeof to.query.next === 'string' && to.query.next.startsWith('/') ? to.query.next : '/'
     return next
