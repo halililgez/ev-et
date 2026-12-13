@@ -17,6 +17,26 @@ Canlı: https://evet-ceyiz.vercel.app
 
 Ürün kararlarının tamamı [PROMPT.md](PROMPT.md) dosyasındadır.
 
+## Ekran görüntüleri
+
+> Görüntülerdeki çift ve liste örnek veridir.
+
+![Özet ekranı: düğüne kalan gün, çeyiz ilerlemesi, bütçe halkası ve birikim planı](docs/ekran-goruntuleri/ozet.png)
+
+| Ürün: fiyat karşılaştırma ve yorumlar | Bütçe panosu |
+| --- | --- |
+| ![Ürün sayfası: durum, öncelik, mağaza teklifleri ve eşler arası yorumlar](docs/ekran-goruntuleri/urun.png) | ![Bütçe: harcanan, planlanan, kalan, hediye değeri ve kategori grafiği](docs/ekran-goruntuleri/butce.png) |
+
+![Misafirlerin bağlantıdan hediye seçtiği hediye listesi](docs/ekran-goruntuleri/hediye-listesi.png)
+
+**Telefonda**
+
+<p>
+  <img src="docs/ekran-goruntuleri/mobil-ozet.png" alt="Telefonda özet ekranı" width="250">
+  <img src="docs/ekran-goruntuleri/mobil-liste.png" alt="Telefonda kategori listesi" width="250">
+  <img src="docs/ekran-goruntuleri/mobil-kategori.png" alt="Telefonda kategori içi ürünler ve durumları" width="250">
+</p>
+
 ## Hızlı başlangıç
 
 Gereken: Node.js 20+
